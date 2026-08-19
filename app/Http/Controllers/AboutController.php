@@ -1,10 +1,18 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\admin;
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use App\Models\WebSetting;
+use App\Models\Tentang;
 
 class AboutController extends Controller
 {
-    //
+    public function index()
+    {
+        $setting = WebSetting::first();
+        $tentang = Tentang::latest()->first();
+
+        return view('about', compact('setting', 'tentang'));
+    }
 }

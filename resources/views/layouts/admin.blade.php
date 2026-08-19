@@ -21,7 +21,7 @@
     <!-- Sidebar -->
     <aside class="sidebar">
         <div class="logo">
-           <img src="{{ asset('img/printexlogo.png') }}" class="logo-img" alt="printex">
+           <img src="{{ asset('img/printexlogo.png') }}" class="about-logo" alt="printex">
         </div>
 
         <ul>
@@ -48,6 +48,12 @@
                 <a href="{{ route('admin.hubkontak') }}">
                     <i class="fa-solid fa-envelope"></i>
                     <span>Kontak</span>
+                </a>
+            </li>
+             <li class="{{ request()->routeIs('admin.websetting') ? 'active' : '' }}">
+                <a href="{{ route('admin.websetting') }}">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Web Setting</span>
                 </a>
             </li>
         </ul>

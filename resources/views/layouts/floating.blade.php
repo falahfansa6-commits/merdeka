@@ -1,12 +1,12 @@
  <div class="floating-menu" id="floatingMenu">
-    <a href="https://wa.me/6282133339489"
+   <a href="https://wa.me/{{ $setting->no_wa }}"
     class="floating-item whatsapp" target="_blank">
     <i class="fab fa-whatsapp"></i>
-    </a>
+</a>
 
-    <a href="https://instagram.com/printex.salatiga"
-    class="floating-item instagram" target="_blank">
-    <i class="fab fa-instagram"></i>
+    <a href="https://instagram.com/{{ $setting->instagram }}"
+        class="floating-item instagram" target="_blank">
+        <i class="fab fa-instagram"></i>
     </a>
 
     <button class="floating-button" id="floatingButton">

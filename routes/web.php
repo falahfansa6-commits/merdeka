@@ -25,6 +25,7 @@ use App\Http\Controllers\admin\HubKontakController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\WebsiteKontakController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\WebSettingController;
 
 Route::resource('products', ProductController::class);
 
@@ -122,3 +123,15 @@ Route::get('/hub_kami', [HubKamiController::class, 'index'])
 
 //search
 Route::get('/search', [SearchController::class, 'index'])->name('search');
+//websetting
+Route::get('/admin/websetting', [WebSettingController::class, 'index'])
+    ->name('admin.websetting');
+
+Route::get('/web-setting/{id}/edit', [WebSettingController::class, 'edit'])
+    ->name('web-setting.edit');
+
+Route::post('/web-setting', [WebSettingController::class, 'update'])
+    ->name('admin.web-setting.update');
+
+Route::post('/admin/websetting', [WebSettingController::class, 'index'])
+    ->name('admin.websetting');

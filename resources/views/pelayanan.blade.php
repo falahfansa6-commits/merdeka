@@ -23,7 +23,9 @@
         <div class="printex-top">
             <div class="printex-left">
                 <div class="printex-logo">
-                    <img src="{{ asset('img/p.png') }}" alt="Logo">
+                    <img src="{{ asset('uploads/logo/' . $setting->logo) }}"
+                    alt="Logo P"
+                    class="about-logo">
                 </div>
                 <div class="printex-title">
                     <h1>Produk<br>Layanan</h1>
