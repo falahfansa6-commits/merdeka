@@ -1,0 +1,217 @@
+/* --- RESET & GLOBAL STYLES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary-color: #bd091c;    /* Merah khas Printex */
+    --bg-light: #f8f9fa;         /* Background aplikasi abu-abu sangat lembut */
+    --text-dark: #2d3748;
+    --text-muted: #718096;
+    --border-color: #e2e8f0;
+    --radius: 12px;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+.wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- SIDEBAR STYLE --- */
+.sidebar {
+    width: 260px;
+    background-color: #ffffff;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 30px 20px;
+    position: fixed;
+    height: 100vh;
+    z-index: 100;
+}
+
+.logo {
+    margin-bottom: 35px;
+    padding: 0 10px;
+    text-align: center;
+}
+
+.logo-img {
+    max-width: 85%;
+    height: auto;
+    object-fit: contain;
+}
+
+.sidebar ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar ul li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.sidebar ul li a i {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+}
+
+/* Hover & Active State Menu Sidebar */
+.sidebar ul li a:hover,
+.sidebar ul li.active a {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(189, 9, 28, 0.2);
+}
+
+/* Tombol Logout */
+.logout {
+    margin-top: auto; /* Memaksa form log out berada di paling bawah sidebar */
+    padding: 0 5px;
+}
+
+.logout button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: #e53e3e;
+    cursor: pointer;
+    padding: 12px 18px;
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.logout button:hover {
+    background-color: #fff5f5;
+    border-color: #feb2b2;
+}
+
+/* --- MAIN CONTENT STYLE --- */
+.content {
+    margin-left: 260px; /* Memberikan ruang agar konten tidak tertutup sidebar fixed */
+    flex: 1;
+    padding: 40px;
+}
+
+.topbar {
+    background-color: #ffffff;
+    padding: 24px 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.main-body {
+    width: 100%;
+}
+
+/* --- STYLE UNTUK TABEL DI @YIELD('CONTENT') --- */
+/* (Terapkan class ini pada file konten dashboard Anda, misal index.blade.php) */
+.card-panel {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.card-panel h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.card-panel p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table-admin {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-admin th {
+    background-color: #f7fafc;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.table-admin td {
+    padding: 16px 20px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border-color);
+    color: #4a5568;
+    vertical-align: middle;
+}
+
+.table-admin tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Style Tombol Aksi di Tabel */
+.btn-edit {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-edit:hover {
+    background-color: #9c0716;
+    box-shadow: 0 4px 10px rgba(189, 9, 28, 0.2);
+}
+
+.text-right {
+    text-align: right !important;
+}
+
