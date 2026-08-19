@@ -10,12 +10,14 @@ class ServiceController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-        $services = Service::orderBy('urutan','ASC')->get();
+   public function index()
+{
+    $services = Service::orderBy('urutan', 'DESC')
+        ->take(3)
+        ->get();
 
-        return view('admin.service.index', compact('services'));
-    }
+    return view('admin.service.index', compact('services'));
+}
 
     /**
      * Show the form for creating a new resource.

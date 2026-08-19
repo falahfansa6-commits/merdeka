@@ -27,6 +27,7 @@
                 <div>
                     <h2 style="margin: 0;">Data Layanan</h2>
                     <p style="margin: 5px 0 0 0; color: #64748b; font-size: 14px;">Kelola daftar dan urutan data layanan Anda.</p>
+                     <p style="margin: 7px 0 0 0; color: #f00404; font-size: 17px;">Peringatan. Hanya Menampilkan 3 Data Terbaru</p>
                 </div>
                 
                 <!-- Tombol Tambah Data -->

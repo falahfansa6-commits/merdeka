@@ -40,14 +40,14 @@
         </div>
 
         <div class="printex-services">
-            @forelse($services as $service)
-                <div class="printex-card">
-                    <h3>{{ $service->judul }}</h3>
-                    <p>{!! $service->isi !!}</p>
-                </div>
-            @empty
-                <p class="empty-text">Belum ada layanan.</p>
-            @endforelse
+           @forelse($services->sortByDesc('id')->take(3)->sortBy('urutan') as $service)
+    <div class="printex-card">
+        <h3>{{ $service->judul }}</h3>
+        <p>{!! $service->isi !!}</p>
+    </div>
+@empty
+    <p class="empty-text">Belum ada layanan.</p>
+@endforelse
         </div>
     </section>
 
@@ -71,7 +71,7 @@
             </div>
             
             <div class="ks-products-grid">
-                @forelse($theproduk as $item)
+                @forelse($theproduk->sortByDesc('id')->take(6)->sortBy('urutan') as $item)
                     <div class="ks-product-card">
                         <h3>{{ $item->judul }}</h3>
                         <p>{!! $item->isi !!}</p>

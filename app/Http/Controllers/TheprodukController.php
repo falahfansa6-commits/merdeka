@@ -7,12 +7,12 @@ use Illuminate\Http\Request;
 
 class TheprodukController extends Controller
 {
-    /**
+    /**  
      * Display a listing of the resource.
      */
     public function index()
     {
-        $theproduk = Theproduk::orderBy('urutan', 'ASC')->get();
+        $theproduk = Theproduk::orderBy('id', 'DESC')->take('6')->get();
 
         return view('theproduk.index', compact('theproduk'));
     }

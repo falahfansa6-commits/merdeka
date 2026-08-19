@@ -25,6 +25,7 @@
                 <div>
                     <h2 style="margin: 0;">Daftar The Products</h2>
                     <p style="margin: 5px 0 0 0; color: #64748b; font-size: 14px;">Kelola data The Products.</p>
+                    <p style="margin: 7px 0 0 0; color: #fa0000; font-size: 16px;">Peringatan. Hanya Menampilkan 6 Data terbaru</p>
                 </div>
                 
           
