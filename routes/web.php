@@ -14,7 +14,6 @@ use App\Http\Controllers\TheprodukController;
 use App\Http\Controllers\Admin\BaruController;
 use App\Models\Location;
 use App\Models\Tentang;
-use App\Http\Controllers\TeleponController;
 use App\Http\Controllers\TheprodukimageController;
 use App\Http\Controllers\HubKamiController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -27,8 +26,9 @@ use App\Http\Controllers\WebsiteKontakController;
 use App\Http\Controllers\ProductController;
 
 Route::resource('products', ProductController::class);
-
-
+Route::post('/hub_kami', [HubKamiController::class, 'store'])
+    ->name('hub_kami.store');
+ Route::resource('hub_kami', HubKamiController::class);
 
 Route::get('/kontak', [WebsiteKontakController::class, 'index']);
 
@@ -110,12 +110,11 @@ Route::resource('theproduk', TheprodukController::class);
 Route::resource('theprodukimage', TheprodukimageController::class);
 
 
-Route::post('/hub_kami', [HubKamiController::class, 'store'])
-    ->name('hub_kami.store');
+
 
 Route::get('/hub_kami', [HubKamiController::class, 'index'])
     ->name('hub.index');
-    Route::resource('hub_kami', HubKamiController::class);
+   
     Route::resource('empat-kontak', App\Http\Controllers\EmpatKontakController::class);
   
  });

@@ -25,6 +25,7 @@ class AuthController extends Controller
         $request->validate([
             'username' => 'required',
             'password' => 'required',
+             
         ]);
 
         $admin = Admin::where('username', $request->username)->first();
