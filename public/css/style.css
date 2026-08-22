@@ -38,15 +38,24 @@ body {
     align-items: center;
     position: relative;
     flex-shrink: 0;
+
+    width: 150px;
+    height: 70px;
 }
 
 .logo-img {
-    height: 150px;
-    width: auto;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.about-logo {
+    width: 120px;
+    height: auto;
     display: block;
     object-fit: contain;
-    transform: scale(1.3);
-    transform-origin: left center;
+    margin-bottom: 10px;
 }
 
 .search-container {

@@ -51,6 +51,14 @@ body {
     object-fit: contain;
 }
 
+.about-logo {
+    width: 200px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
 .sidebar ul {
     list-style: none;
     display: flex;

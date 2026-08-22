@@ -26,10 +26,11 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 <nav class="navbar">
+     @if($setting && $setting->logo)
     <a href="{{ route('beranda') }}" class="logo-container" aria-label="Beranda">
-        <img src="{{ asset('img/printex-merah.png') }}" alt="Logo" class="logo-img">
+        <img src="{{ asset('uploads/logo/' . $setting->logo) }}" alt="Logo" class="logo-img">
     </a>
-
+@endif
     <div class="search-container">
         <form action="{{ route('search') }}" method="GET" class="search-form" role="search">
             <i class="fas fa-search search-icon" aria-hidden="true"></i>

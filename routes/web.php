@@ -24,6 +24,7 @@ use App\Http\Controllers\admin\HubKontakController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\WebsiteKontakController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\WebSettingController;
 
 Route::resource('products', ProductController::class);
 Route::post('/hub_kami', [HubKamiController::class, 'store'])
@@ -116,7 +117,22 @@ Route::get('/hub_kami', [HubKamiController::class, 'index'])
     ->name('hub.index');
     Route::resource('hub_kami', HubKamiController::class);
     Route::resource('empat-kontak', App\Http\Controllers\EmpatKontakController::class);
-  
+
+   // Web Setting - halaman utama
+Route::get('/websetting', [WebSettingController::class, 'dashboard'])
+    ->name('admin.websetting');
+
+// Web Setting - Detail
+Route::get('/websetting/detail', [WebSettingController::class, 'index'])
+    ->name('websetting.index');
+
+// Edit Web Setting
+Route::get('/websetting/edit', [WebSettingController::class, 'edit'])
+    ->name('websetting.edit');
+
+// Update Web Setting
+Route::post('/websetting', [WebSettingController::class, 'update'])
+    ->name('websetting.update');
  });
 
 //search
