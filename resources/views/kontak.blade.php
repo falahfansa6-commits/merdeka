@@ -105,6 +105,10 @@
         @enderror
     </div>
 
+
+    <div class="cf-turnstile"
+     data-sitekey="{{ env('TURNSTILE_SITE_KEY') }}">
+</div>
     <button type="submit" class="hk-btn-submit">
         Kirim Pesan
     </button>
@@ -112,7 +116,9 @@
         </div>
     </div>
     </section>
-
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async
+        defer></script>
     <section id="empatkontak">
 
    <div class="ic-cards-section-wrapper">
