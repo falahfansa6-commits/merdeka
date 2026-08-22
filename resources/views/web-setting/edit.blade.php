@@ -2,101 +2,100 @@
 
 @section('content')
 
-<!DOCTYPE html>
-<html lang="id">
+<link rel="stylesheet" href="{{ asset('css/websetting.css') }}">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<div class="websetting-page">
 
-    <title>Web Setting</title>
-</head>
+    <div class="websetting-card">
 
-<body>
+        <h2>Web Setting</h2>
 
-    <h2>Web Setting</h2>
-
-    @if(session('success'))
-        <div>
-            {{ session('success') }}
-        </div>
-    @endif
-
-    @if($errors->any())
-        <div>
-            @foreach($errors->all() as $error)
-                <p>{{ $error }}</p>
-            @endforeach
-        </div>
-    @endif
-
-    <form action="{{ route('admin.web-setting.update') }}"
-          method="POST"
-          enctype="multipart/form-data">
-
-        @csrf
-
-        <div>
-            <label>Judul Web</label>
-            <input
-                type="text"
-                name="judul_web"
-                value="{{ old('judul_web', $setting->judul_web ?? '') }}"
-            >
-        </div>
-
-        <br>
-
-        <div>
-            <label>Logo</label>
-            <input
-                type="file"
-                name="logo"
-                accept="image/*"
-            >
-        </div>
-
-        @if(!empty($setting?->logo))
-            <br>
-
-            <img
-                src="{{ asset('uploads/logo/' . $setting->logo) }}"
-                width="120">
+        @if(session('success'))
+            <div class="alert-success">
+                {{ session('success') }}
+            </div>
         @endif
 
-        <br><br>
+        @if($errors->any())
+            <div class="alert-error">
+                @foreach($errors->all() as $error)
+                    <p>{{ $error }}</p>
+                @endforeach
+            </div>
+        @endif
 
-        <div>
-            <label>Nomor WhatsApp</label>
-            <input
-                type="text"
-                name="no_wa"
-                value="{{ old('no_wa', $setting->no_wa ?? '') }}"
-                placeholder="08123456789"
-            >
-        </div>
+        <form action="{{ route('websetting.update') }}"
+              method="POST"
+              enctype="multipart/form-data"
+              class="websetting-form">
 
-        <br>
+            @csrf
 
-        <div>
-            <label>Instagram</label>
-            <input
-                type="text"
-                name="instagram"
-                value="{{ old('instagram', $setting->instagram ?? '') }}"
-                placeholder="printex.official">
-        </div>
+            <div class="form-group">
+                <label>Judul Web</label>
 
+                <input
+                    type="text"
+                    name="judul_web"
+                    value="{{ old('judul_web', $setting->judul_web ?? '') }}"
+                    placeholder="Masukkan judul web">
+            </div>
 
-        <br>
+            <div class="form-group">
+                <label>Logo</label>
 
-        <button type="submit">
-            Simpan Pengaturan
-        </button>
+                <input
+                    type="file"
+                    name="logo"
+                    accept="image/*">
 
-    </form>
+                @if(!empty($setting?->logo))
+                    <img
+                        src="{{ asset('uploads/logo/' . $setting->logo) }}"
+                        class="logo-preview"
+                        alt="Logo">
+                @endif
+            </div>
 
-</body>
+            <div class="form-group">
+                <label>Nomor WhatsApp</label>
 
-</html>
+                <input
+                    type="text"
+                    name="no_wa"
+                    value="{{ old('no_wa', $setting->no_wa ?? '') }}"
+                    placeholder="08123456789">
+            </div>
+
+            <div class="form-group">
+                <label>Instagram</label>
+
+                <input
+                    type="text"
+                    name="instagram"
+                    value="{{ old('instagram', $setting->instagram ?? '') }}"
+                    placeholder="printex.official">
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn-simpan">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    &nbsp; Simpan Pengaturan
+                </button>
+
+                <a href="{{ route('websetting.index') }}"
+                   class="btn-kembali">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    &nbsp; Kembali
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
 @endsection

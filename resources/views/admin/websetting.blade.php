@@ -4,11 +4,9 @@
 
 @section('content')
 
-<!-- Memanggil file CSS dan Icon FontAwesome agar gaya visual sama persis dengan halaman About -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="{{ asset('css/slider.css') }}">
 
-<!-- Menggunakan wrapper utama yang sama seperti halaman About agar layout konsisten -->
 <div class="main-wrapper">
     <div class="container">
         <div class="card">
@@ -21,7 +19,6 @@
                 Selamat datang di Dashboard Admin <b>Printex</b>. Silakan pilih menu yang ingin dikelola.
             </p>
 
-            <!-- Menggunakan pembungkus responsif dan kelas tabel admin-table agar sama dengan About -->
             <div class="table-responsive">
                 <table class="admin-table">
                     <thead>
@@ -32,7 +29,6 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <!-- Menggunakan kelas judul-text agar teks tebal dan rata kiri seperti About -->
                             <td class="judul-text">Web Setting</td>
                             <td>
                                 <div class="aksi">
@@ -42,7 +38,6 @@
                                 </div>
                             </td>
                         </tr>
-                        <tr>
                     </tbody>
                 </table>
             </div>

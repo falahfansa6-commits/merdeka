@@ -7,12 +7,17 @@ use Illuminate\Http\Request;
 
 class WebSettingController extends Controller
 {
-    public function index()
-    {
-        $settings = WebSetting::all();
+    public function dashboard()
+{
+    return view('admin.websetting');
+}
 
-        return view('web-setting.index', compact('settings'));
-    }
+public function index()
+{
+    $settings = WebSetting::all();
+
+    return view('web-setting.index', compact('settings'));
+}
 
     public function update(Request $request)
     {
@@ -48,14 +53,14 @@ class WebSettingController extends Controller
         $setting->save();
 
         return redirect()
-            ->route('admin.web-setting')
+            ->route('admin.websetting')
             ->with('success', 'Pengaturan website berhasil diperbarui.');
     }
 
-    public function edit($id)
+    public function edit()
     {
-        $settings = WebSetting::findOrFail($id);
+        $setting = WebSetting::first();
 
-        return view('web-setting.edit', compact('settings'));
+        return view('web-setting.edit', compact('setting'));
     }
 }

@@ -118,20 +118,23 @@ Route::get('/hub_kami', [HubKamiController::class, 'index'])
     ->name('hub.index');
     Route::resource('hub_kami', HubKamiController::class);
     Route::resource('empat-kontak', App\Http\Controllers\EmpatKontakController::class);
-  
+
+   // Web Setting - halaman utama
+Route::get('/websetting', [WebSettingController::class, 'dashboard'])
+    ->name('admin.websetting');
+
+// Web Setting - Detail
+Route::get('/websetting/detail', [WebSettingController::class, 'index'])
+    ->name('websetting.index');
+
+// Edit Web Setting
+Route::get('/websetting/edit', [WebSettingController::class, 'edit'])
+    ->name('websetting.edit');
+
+// Update Web Setting
+Route::post('/websetting', [WebSettingController::class, 'update'])
+    ->name('websetting.update');
  });
 
 //search
 Route::get('/search', [SearchController::class, 'index'])->name('search');
-//websetting
-Route::get('/admin/websetting', [WebSettingController::class, 'index'])
-    ->name('admin.websetting');
-
-Route::get('/web-setting/{id}/edit', [WebSettingController::class, 'edit'])
-    ->name('web-setting.edit');
-
-Route::post('/web-setting', [WebSettingController::class, 'update'])
-    ->name('admin.web-setting.update');
-
-Route::post('/admin/websetting', [WebSettingController::class, 'index'])
-    ->name('admin.websetting');

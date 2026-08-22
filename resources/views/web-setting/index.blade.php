@@ -12,7 +12,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Web Setting</title>
-     <link rel="stylesheet" href="{{ asset('css/pel.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/slider.css') }}">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -46,7 +46,8 @@
         }
 
         th {
-            background: #f2f2f2;
+             background:#ec0000;
+            color:#fff;
         }
 
         .logo {
@@ -71,22 +72,19 @@
     <div class="container">
         <div class="card">
 
-            <div class="header-section">
-                <h2>Dashboard Admin</h2>
-            </div>
 
-            <p style="margin-bottom: 25px; color: #475569; font-size: 14px;">
-                Selamat datang di Dashboard Admin <b>Printex</b>. Silakan pilih menu yang ingin dikelola.
-            </p>
+    <h2>WEB SETTING</h2>
 
-    <h2>Web Setting</h2>
+    <a href="{{ route('websetting.edit') }}" class="btn btn-add" style="display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-plus"></i> Tambah Data
+                </a>
 
     @if(session('success'))
         <div style="color: green; margin-bottom: 15px;">
             {{ session('success') }}
         </div>
     @endif
-
+<br><br>
     <table>
 
         <thead>
@@ -134,9 +132,8 @@
 
                     <td>
                         <a
-                            href="{{ route('web-setting.edit', $setting->id) }}"
-                            class="btn-edit"
-                        >
+                            href="{{ route('websetting.edit') }}"
+                            class="btn-edit">
                             Edit
                         </a>
                     </td>
@@ -147,6 +144,9 @@
                 <tr>
                     <td colspan="6">
                         Belum ada data Web Setting.
+                        <a href="{{ route('web-setting.edit') }}" class="btn-edit">
+                            Tambah Web Setting
+                        </a>
                     </td>
                 </tr>
 
