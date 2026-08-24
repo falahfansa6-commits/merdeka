@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{{ $setting->judul_web }}</title>
+ <title>{{ $setting?->judul_web ?? 'Nama Website' }}</title>
 
     <!-- Google Fonts -->
     <link
@@ -85,9 +85,9 @@
             <!-- Bagian Text -->
             <div class="text">
 
-            <img src="{{ asset('uploads/logo/' . $setting->logo) }}"
-                    alt="Logo P"
-                    class="about-logo">
+            <img src="{{ asset('uploads/logo/' . ($setting?->logo ?? 'default.png')) }}" 
+     alt="Logo P" 
+     class="about-logo">
 
                 <h1>
                     Tentang<br>

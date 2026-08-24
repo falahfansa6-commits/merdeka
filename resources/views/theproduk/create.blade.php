@@ -9,9 +9,9 @@
 <link rel="stylesheet" href="{{ asset('css/slider.css') }}">
 
 <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.css" rel="stylesheet">
-    <!-- jQuery (diperlukan untuk Summernote) -->
+   
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <!-- Summernote JS -->
+   
     <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.js"></script>
 
     <script>
@@ -46,7 +46,7 @@
                 <h1>Tambah The Product</h1>
             </div>
 
-            <!-- Blok Pesan Error Validasi Global -->
+            
             @if($errors->any())
                 <div class="alert-danger">
                     <p style="margin: 0; font-weight: bold;">
@@ -55,11 +55,11 @@
                 </div>
             @endif
 
-            <!-- Form tambah data -->
+           
             <form action="{{ route('theproduk.store') }}" method="POST">
                 @csrf
 
-                <!-- Input Judul -->
+                
                 <div class="form-group">
                     <label for="judul">Judul <span style="color: #ef4444;">*</span></label>
                     <input 

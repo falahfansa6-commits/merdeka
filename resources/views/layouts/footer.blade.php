@@ -16,9 +16,9 @@
         <div>
 
             <div class="printex-logo-text">
-                <img src="{{ asset('uploads/logo/' . $setting->logo) }}"
-                        alt="Printex"
-                    class="about-logo">
+                <img src="{{ asset('uploads/logo/' . ($setting?->logo ?? 'default.png')) }}" 
+     alt="Printex" 
+     class="about-logo">
             </div>
 
             <p class="printex-desc11">

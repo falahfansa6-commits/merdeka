@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Schema;
 use App\Models\WebSetting;
 
 class AppServiceProvider extends ServiceProvider
@@ -15,6 +16,12 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        View::share('setting', WebSetting::first());
+        $setting = null;
+
+        if (Schema::hasTable('web_settings')) {
+            $setting = WebSetting::first();
+        }
+
+        View::share('setting', $setting);
     }
 }
